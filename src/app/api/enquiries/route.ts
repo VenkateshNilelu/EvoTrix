@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
 import { enquirySchema } from '@/lib/validation/enquiry';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { logEvent } from '@/lib/logger';
+import { createServiceRoleClient } from '@/lib/supabase/server';
 
 export async function POST(request: NextRequest) {
   const clientIp =
@@ -35,10 +35,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, message: 'Thank you for your enquiry.' });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!supabaseUrl || !serviceKey) {
+  const supabase = createServiceRoleClient();
+  if (!supabase) {
     logEvent('warn', 'enquiry_persistence_unconfigured');
     return NextResponse.json(
       {
@@ -48,10 +46,6 @@ export async function POST(request: NextRequest) {
       { status: 503 },
     );
   }
-
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 
   const { error } = await supabase.from('enquiries').insert({
     full_name: parsed.data.fullName,

@@ -3,6 +3,10 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 5 — Supabase Backend
+- Added versioned PostgreSQL migration `supabase/migrations/202612190001_initial_schema.sql` with RLS policies across all 8 tables and `supabase/seed.sql`.
+- Added typed `Database` definitions, SSR/service-role Supabase clients, `getAdminSession()` server guard, and admin Zod schemas.
+
 ### Phase 4 — Public Website
 - Built all 16 public routes (`/`, `/about`, `/services`, 6 `/services/[slug]` pages, `/portfolio`, `/portfolio/[slug]`, `/process`, `/contact`, `/get-a-quote`, `/privacy-policy`, `/terms-and-conditions`).
 - Added shared Zod-validated `EnquiryForm`, `/api/enquiries` with honeypot + rate limiting, responsive header drawer, and footer.

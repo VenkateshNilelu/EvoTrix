@@ -24,8 +24,8 @@
 - [x] Verify typecheck, lint, unit tests, and production build
 
 ## Phase 5 — Supabase Backend
-- [ ] Write SQL migrations, RLS policies, auth, and enquiry/content APIs
-- [ ] Test multi-role authorization
+- [x] Write SQL migrations, RLS policies, auth, and enquiry/admin schemas
+- [ ] Apply migrations & test multi-role authorization against live Supabase (pending credentials)
 
 ## Phase 6 — Admin Dashboard
 - [ ] Build protected `/admin` CRUD for enquiries, portfolio, services, FAQs, testimonials, settings
