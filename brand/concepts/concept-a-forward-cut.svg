@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#101426"/>
+  <!-- Geometric E spine and top/mid/bottom bars angling into a forward V -->
+  <path d="M16 18H40L34 26H24V29H36L30 37H24V40H38L48 18H56L41 48H16V18Z" fill="#FFFFFF"/>
+  <path d="M40 18H48L38 40L34 32L40 18Z" fill="#6855F5"/>
+  <path d="M48 18H56L41 48H35L48 18Z" fill="#20C8D8"/>
+</svg>

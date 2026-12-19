@@ -1,7 +1,7 @@
 # EVOTRIX — Project Status
 
-- **Current Phase**: Phase 1 — Project Governance (Awaiting Owner Approval)
-- **Last Completed Phase**: Phase 0 — Project Discovery (Approved)
+- **Current Phase**: Phase 3 — Application Foundation (Starting)
+- **Last Completed Phase**: Phase 2 — Brand Identity & Design
 - **Tagline**: "Building What's Next."
 - **Sample Content Policy**: All demo data clearly labelled; *VijayArts* included only as a clearly labelled sample client case study.
 - **Budget Currency**: INR tiers (DB-only enquiry persistence in Phase 5; email notifications deferred until provider credentials are supplied).

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#101426"/>
+  <!-- Minimal interlocking E + V forward apex -->
+  <path d="M14 18H34V24H21V29H31V35H21V40H34V46H14V18Z" fill="#FFFFFF"/>
+  <path d="M34 18H41L46 34L51 18H58L49 46H43L34 18Z" fill="#6855F5"/>
+  <circle cx="46" cy="14" r="3" fill="#20C8D8"/>
+</svg>
