@@ -28,7 +28,7 @@
 - [ ] Apply migrations & test multi-role authorization against live Supabase (pending credentials)
 
 ## Phase 6 — Admin Dashboard
-- [ ] Build protected `/admin` CRUD for enquiries, portfolio, services, FAQs, testimonials, settings
+- [x] Build protected `/admin/login` and `/admin` CRUD for enquiries, portfolio, services, FAQs, testimonials, settings
 
 ## Phase 7 — PWA & Mobile Optimization
 - [ ] Manifest, icons, safe public-only service worker, offline fallback, mobile polish

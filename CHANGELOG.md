@@ -3,6 +3,9 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 6 — Admin Dashboard
+- Built `/admin/login` and server-guarded `/admin` dashboard with Server Actions for Enquiries, Portfolio, Services, FAQs, Testimonials, and Site Settings.
+
 ### Phase 5 — Supabase Backend
 - Added versioned PostgreSQL migration `supabase/migrations/202612190001_initial_schema.sql` with RLS policies across all 8 tables and `supabase/seed.sql`.
 - Added typed `Database` definitions, SSR/service-role Supabase clients, `getAdminSession()` server guard, and admin Zod schemas.
