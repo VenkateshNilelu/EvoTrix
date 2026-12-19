@@ -31,7 +31,12 @@ function LoginFormInner() {
     setLoading(false);
 
     if (signInError) {
-      setError('Invalid email or password.');
+      const msg = signInError.message.toLowerCase();
+      setError(
+        msg.includes('email not confirmed')
+          ? 'Please confirm your email first (check your inbox, or turn off "Confirm email" in Supabase Auth settings).'
+          : signInError.message,
+      );
       return;
     }
 

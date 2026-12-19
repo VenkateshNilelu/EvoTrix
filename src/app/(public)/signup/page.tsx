@@ -45,7 +45,7 @@ export default function CustomerSignupPage() {
 
     setMsg({
       ok: true,
-      text: 'Account created! Check your email to confirm, then sign in.',
+      text: 'Account created! Check your email inbox to confirm your account before signing in.',
     });
   }
 
