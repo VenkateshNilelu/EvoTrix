@@ -2,16 +2,15 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Wand2, ShoppingCart } from 'lucide-react';
+import { ShoppingCart, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import type { ProductWithFormats } from '@/lib/data/store';
 import type { DesignFormat } from '@/types/database';
 
 export function ProductPurchasePanel({ product }: { product: ProductWithFormats }) {
   const router = useRouter();
-  const [selectedFormat, setSelectedFormat] = useState<DesignFormat>(
-    product.formats[0]?.format ?? 'PNG',
+  const [selectedFormats, setSelectedFormats] = useState<DesignFormat[]>(
+    product.formats[0] ? [product.formats[0].format] : [],
   );
   const [offerCode, setOfferCode] = useState('');
   const [buyLoading, setBuyLoading] = useState(false);
@@ -24,9 +23,21 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
   const [customStatus, setCustomStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [customLoading, setCustomLoading] = useState(false);
 
-  const activeFormat = product.formats.find((f) => f.format === selectedFormat);
+  function toggleFormat(format: DesignFormat) {
+    setSelectedFormats((prev) =>
+      prev.includes(format) ? prev.filter((f) => f !== format) : [...prev, format],
+    );
+  }
+
+  const totalAmount = product.formats
+    .filter((f) => selectedFormats.includes(f.format))
+    .reduce((sum, f) => sum + f.price_inr, 0);
 
   async function handleBuyNow() {
+    if (selectedFormats.length === 0) {
+      setBuyError('Please select at least one file format.');
+      return;
+    }
     setBuyError(null);
     setBuyLoading(true);
     try {
@@ -35,7 +46,7 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           productId: product.id,
-          format: selectedFormat,
+          formats: selectedFormats,
           offerCode: offerCode.trim() || undefined,
         }),
       });
@@ -69,7 +80,7 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           productId: product.id,
-          requestedFormat: selectedFormat,
+          requestedFormat: selectedFormats[0] ?? product.formats[0]?.format ?? 'PNG',
           brandName,
           notes,
           referenceUrl: referenceUrl.trim() || undefined,
@@ -100,45 +111,54 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#525A70]">
-          1. Select File Format
-        </p>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#525A70]">
+            Select File Formats (check one or more)
+          </p>
+          <span className="text-xs text-[#525A70]">{selectedFormats.length} selected</span>
+        </div>
+
+        <div className="divide-y divide-[#E5E7EB] rounded-xl border border-[#E5E7EB] bg-white">
           {product.formats.map((fmt) => {
-            const active = fmt.format === selectedFormat;
+            const checked = selectedFormats.includes(fmt.format);
             return (
-              <button
+              <label
                 key={fmt.id}
-                type="button"
-                onClick={() => setSelectedFormat(fmt.format)}
-                className={`min-h-14 rounded-xl border p-3 text-left transition-colors cursor-pointer ${
-                  active
-                    ? 'border-[#6855F5] bg-[#6855F5]/5 ring-1 ring-[#6855F5]'
-                    : 'border-[#E2E6F0] bg-white hover:border-[#6855F5]/50'
+                className={`flex min-h-12 cursor-pointer items-center justify-between px-4 py-2.5 transition-colors ${
+                  checked ? 'bg-[#FAFAFA]' : 'hover:bg-[#FAFAFA]'
                 }`}
               >
-                <span className="block font-mono text-xs font-bold text-[#101426]">
-                  {fmt.format}
+                <span className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleFormat(fmt.format)}
+                    className="h-4 w-4 rounded border-[#D1D5DB] accent-[#101426]"
+                  />
+                  <span className="font-mono text-sm font-semibold text-[#101426]">
+                    {fmt.format}
+                  </span>
+                  <span className="text-xs text-[#737B91]">{fmt.file_name}</span>
                 </span>
-                <span className="text-sm font-semibold text-[#6855F5]">₹{fmt.price_inr}</span>
-              </button>
+                <span className="text-sm font-semibold text-[#101426]">₹{fmt.price_inr}</span>
+              </label>
             );
           })}
         </div>
       </div>
 
       <div>
-        <label htmlFor="offerCode" className="mb-1.5 block text-xs font-semibold text-[#525A70]">
-          Offer / Coupon Code (Optional)
+        <label htmlFor="offerCode" className="mb-1.5 block text-xs font-medium text-[#525A70]">
+          Offer Code (Optional)
         </label>
         <input
           id="offerCode"
           type="text"
           value={offerCode}
           onChange={(e) => setOfferCode(e.target.value.toUpperCase())}
-          placeholder="e.g. LAUNCH20"
-          className="w-full min-h-11 rounded-lg border border-[#E2E6F0] px-3.5 text-sm uppercase"
+          placeholder="LAUNCH20"
+          className="w-full min-h-11 rounded-lg border border-[#E5E7EB] px-3.5 text-sm uppercase"
         />
       </div>
 
@@ -148,17 +168,18 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
         </p>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-2.5 sm:flex-row">
         <Button
           type="button"
+          variant="secondary"
           onClick={handleBuyNow}
-          disabled={buyLoading || !activeFormat}
+          disabled={buyLoading || selectedFormats.length === 0}
           className="flex-1"
         >
           <ShoppingCart className="h-4 w-4" aria-hidden="true" />
           {buyLoading
             ? 'Creating Order...'
-            : `Buy ${selectedFormat} — ₹${activeFormat?.price_inr ?? 0}`}
+            : `Buy ${selectedFormats.length} ${selectedFormats.length === 1 ? 'File' : 'Files'} — ₹${totalAmount}`}
         </Button>
 
         <Button
@@ -166,65 +187,48 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
           variant="outline"
           onClick={() => setShowCustomise((prev) => !prev)}
         >
-          <Wand2 className="h-4 w-4" aria-hidden="true" />
-          Customise Design
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+          Customise
         </Button>
       </div>
 
       {showCustomise && (
-        <Card className="bg-[#F7F8FC] space-y-4">
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-5 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-[#101426]">Request Customisation</h2>
+            <h2 className="text-sm font-semibold text-[#101426]">Request Customisation</h2>
             <p className="text-xs text-[#525A70]">
-              Want your brand name, colours, or dimensions edited? Send your brief to the designer.
-              Once accepted, you&apos;ll receive a payment link in My Orders.
+              Send your brand details and edits. Once accepted, you&apos;ll receive a payment
+              request in My Orders.
             </p>
           </div>
 
           <form onSubmit={handleCustomRequest} className="space-y-3">
-            <div>
-              <label htmlFor="brandName" className="mb-1 block text-xs font-medium text-[#101426]">
-                Brand / Business Name *
-              </label>
-              <input
-                id="brandName"
-                type="text"
-                required
-                value={brandName}
-                onChange={(e) => setBrandName(e.target.value)}
-                placeholder="Name to put on the design"
-                className="w-full min-h-11 rounded-lg border border-[#E2E6F0] bg-white px-3 text-sm"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="customNotes" className="mb-1 block text-xs font-medium text-[#101426]">
-                Customisation Details (Colours, Size, Text) *
-              </label>
-              <textarea
-                id="customNotes"
-                required
-                rows={3}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Describe exact changes needed..."
-                className="w-full rounded-lg border border-[#E2E6F0] bg-white p-3 text-sm"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="refUrl" className="mb-1 block text-xs font-medium text-[#101426]">
-                Reference Image / Link (Optional)
-              </label>
-              <input
-                id="refUrl"
-                type="url"
-                value={referenceUrl}
-                onChange={(e) => setReferenceUrl(e.target.value)}
-                placeholder="https://..."
-                className="w-full min-h-11 rounded-lg border border-[#E2E6F0] bg-white px-3 text-sm"
-              />
-            </div>
+            <input
+              type="text"
+              required
+              value={brandName}
+              onChange={(e) => setBrandName(e.target.value)}
+              placeholder="Brand / Business name *"
+              aria-label="Brand or Business Name"
+              className="w-full min-h-11 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm"
+            />
+            <textarea
+              required
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Describe colours, text, or size changes (min 15 chars) *"
+              aria-label="Customisation details"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white p-3 text-sm"
+            />
+            <input
+              type="url"
+              value={referenceUrl}
+              onChange={(e) => setReferenceUrl(e.target.value)}
+              placeholder="Reference URL (optional)"
+              aria-label="Reference URL"
+              className="w-full min-h-11 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm"
+            />
 
             {customStatus && (
               <p
@@ -238,10 +242,10 @@ export function ProductPurchasePanel({ product }: { product: ProductWithFormats 
             )}
 
             <Button type="submit" variant="secondary" disabled={customLoading}>
-              {customLoading ? 'Sending...' : `Send Customise Request (${selectedFormat})`}
+              {customLoading ? 'Sending...' : 'Send Request to Designer'}
             </Button>
           </form>
-        </Card>
+        </div>
       )}
     </div>
   );

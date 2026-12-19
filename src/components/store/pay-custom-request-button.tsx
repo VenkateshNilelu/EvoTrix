@@ -27,7 +27,7 @@ export function PayCustomRequestButton({
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId, format, customRequestId }),
+        body: JSON.stringify({ productId, formats: [format], customRequestId }),
       });
       const json = (await res.json()) as { orderId?: string; error?: string };
       if (!res.ok || !json.orderId) {

@@ -1,16 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
-import { buttonLinkClass } from '@/components/ui/button';
 import { getStoreCatalog } from '@/lib/data/store';
 import { DESIGN_FORMATS, PRODUCT_CATEGORIES } from '@/lib/validation/store';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Shop Designs',
-  description: 'Browse logos, flexes, and 3D designs in PNG, JPG, CDR, AI, EPS, and SVG formats.',
+  title: 'Catalog',
+  description: 'Browse logos, flexes, and 3D designs in PNG, JPG, CDR, AI, EPS, SVG, and ZIP formats.',
 };
 
 export default async function ShopPage({
@@ -29,22 +26,18 @@ export default async function ShopPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-[#101426] sm:text-5xl">Design Store</h1>
-        <p className="text-sm sm:text-base text-[#525A70]">
-          Select a product, pick your file format, and download after payment verification.
+      <div className="space-y-1.5 border-b border-[#E5E7EB] pb-6">
+        <h1 className="text-2xl font-bold text-[#101426] sm:text-4xl">Design Catalog</h1>
+        <p className="text-sm text-[#525A70]">
+          Select a design to pick one or multiple file formats (PNG, JPG, CDR, AI, EPS, SVG, ZIP).
         </p>
       </div>
 
-      {/* Filters */}
-      <div className="space-y-3 rounded-2xl border border-[#E2E6F0] bg-[#F7F8FC] p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#525A70]">Category:</span>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           <Link
             href="/shop"
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              !category ? 'bg-[#101426] text-white' : 'bg-white text-[#101426] border border-[#E2E6F0]'
-            }`}
+            className={!category ? 'font-semibold text-[#101426] underline' : 'text-[#525A70]'}
           >
             All
           </Link>
@@ -52,27 +45,26 @@ export default async function ShopPage({
             <Link
               key={cat}
               href={`/shop?category=${encodeURIComponent(cat)}${format ? `&format=${format}` : ''}`}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              className={
                 category === cat
-                  ? 'bg-[#6855F5] text-white'
-                  : 'bg-white text-[#101426] border border-[#E2E6F0]'
-              }`}
+                  ? 'font-semibold text-[#101426] underline'
+                  : 'text-[#525A70] hover:text-[#101426]'
+              }
             >
               {cat}
             </Link>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#525A70]">Format:</span>
+        <div className="flex flex-wrap items-center gap-1.5">
           {DESIGN_FORMATS.map((fmt) => (
             <Link
               key={fmt}
               href={`/shop?${category ? `category=${encodeURIComponent(category)}&` : ''}format=${fmt}`}
-              className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold ${
+              className={`rounded border px-2 py-0.5 font-mono text-xs ${
                 format === fmt
-                  ? 'bg-[#101426] text-white'
-                  : 'bg-white text-[#101426] border border-[#E2E6F0]'
+                  ? 'border-[#101426] bg-[#101426] text-white'
+                  : 'border-[#E5E7EB] text-[#525A70] hover:border-[#101426]'
               }`}
             >
               {fmt}
@@ -82,47 +74,45 @@ export default async function ShopPage({
       </div>
 
       {filtered.length === 0 ? (
-        <Card>
-          <p className="text-sm text-[#525A70]">
-            No designs matched your filter.{' '}
-            <Link href="/shop" className="text-[#6855F5] underline">
-              Reset filters
-            </Link>
-            .
-          </p>
-        </Card>
+        <p className="py-12 text-sm text-[#525A70]">
+          No designs matched your filter.{' '}
+          <Link href="/shop" className="text-[#101426] underline">
+            Reset filters
+          </Link>
+          .
+        </p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => {
             const minPrice = product.formats.length
               ? Math.min(...product.formats.map((f) => f.price_inr))
               : 0;
             return (
-              <Card key={product.id} className="flex flex-col justify-between gap-4 p-5">
-                <div className="space-y-3">
-                  <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#F7F8FC] border border-[#E2E6F0]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={product.preview_urls[0] || '/brand/evotrix-icon.svg'}
-                      alt={product.title}
-                      className="h-28 w-auto object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="neutral">{product.category}</Badge>
-                    {product.is_sample && <Badge variant="sample">Sample</Badge>}
-                  </div>
-                  <h2 className="text-lg font-bold text-[#101426]">{product.title}</h2>
-                  <p className="line-clamp-2 text-sm text-[#525A70]">{product.description}</p>
+              <Link
+                key={product.id}
+                href={`/products/${product.slug}`}
+                className="group block space-y-3"
+              >
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 transition-colors group-hover:border-[#101426]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product.preview_urls[0] || '/brand/evotrix-icon.svg'}
+                    alt={product.title}
+                    className="h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
-
-                <div className="flex items-center justify-between border-t border-[#E2E6F0] pt-4">
-                  <p className="text-lg font-bold text-[#101426]">From ₹{minPrice}</p>
-                  <Link href={`/products/${product.slug}`} className={buttonLinkClass('primary')}>
-                    Buy / Customise
-                  </Link>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-sm font-semibold text-[#101426] group-hover:underline">
+                      {product.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#737B91]">
+                      {product.category} &middot; {product.formats.map((f) => f.format).join(', ')}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm font-semibold text-[#101426]">₹{minPrice}+</span>
                 </div>
-              </Card>
+              </Link>
             );
           })}
         </div>

@@ -1,11 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supabase/server';
 
 export async function GET(
-  _request: Request,
+  request: NextRequest,
   { params }: { params: Promise<{ orderId: string }> },
 ) {
   const { orderId } = await params;
+  const requestedFormat = request.nextUrl.searchParams.get('format');
   const supabase = await createServerSupabaseClient();
   const serviceClient = createServiceRoleClient();
 
@@ -23,7 +24,7 @@ export async function GET(
   // Strictly verify ownership AND paid status server-side (no bypass possible)
   const { data: order } = await serviceClient
     .from('orders')
-    .select('id, user_id, product_id, format, custom_request_id, status')
+    .select('id, user_id, product_id, format, formats, custom_request_id, status')
     .eq('id', orderId)
     .single();
 
@@ -44,7 +45,7 @@ export async function GET(
   if (order.custom_request_id) {
     const { data: reqRow } = await serviceClient
       .from('custom_requests')
-      .select('deliverable_path, deliverable_name, status')
+      .select('deliverable_path, deliverable_name')
       .eq('id', order.custom_request_id)
       .single();
 
@@ -57,11 +58,22 @@ export async function GET(
     storagePath = reqRow.deliverable_path;
     fileName = reqRow.deliverable_name || fileName;
   } else {
+    const purchasedFormats: string[] =
+      Array.isArray(order.formats) && order.formats.length > 0 ? order.formats : [order.format];
+
+    const targetFormat = requestedFormat || purchasedFormats[0];
+    if (!purchasedFormats.includes(targetFormat)) {
+      return NextResponse.json(
+        { error: 'Format was not included in this paid order.' },
+        { status: 403 },
+      );
+    }
+
     const { data: formatRow } = await serviceClient
       .from('product_formats')
       .select('storage_path, file_name')
       .eq('product_id', order.product_id)
-      .eq('format', order.format)
+      .eq('format', targetFormat)
       .single();
 
     if (!formatRow) {

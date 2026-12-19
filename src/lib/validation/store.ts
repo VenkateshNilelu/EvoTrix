@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const DESIGN_FORMATS = ['PNG', 'JPG', 'CDR', 'AI', 'EPS', 'SVG', 'BUNDLE'] as const;
+export const DESIGN_FORMATS = ['PNG', 'JPG', 'CDR', 'AI', 'EPS', 'SVG', 'ZIP', 'BUNDLE'] as const;
 export const PRODUCT_CATEGORIES = [
   'Logos',
   'Flexes & Banners',
@@ -11,7 +11,7 @@ export const PRODUCT_CATEGORIES = [
 
 export const createOrderSchema = z.object({
   productId: z.string().uuid(),
-  format: z.enum(DESIGN_FORMATS),
+  formats: z.array(z.enum(DESIGN_FORMATS)).min(1, 'Select at least one file format.'),
   offerCode: z.string().trim().max(40).optional().or(z.literal('')),
   customRequestId: z.string().uuid().optional(),
 });

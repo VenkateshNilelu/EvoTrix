@@ -57,8 +57,9 @@ test('protected routes and download endpoint enforce authentication (no bypass)'
   expect([401, 503]).toContain(downloadRes.status());
 });
 
-test('product detail allows selecting formats PNG, JPG, CDR, AI, EPS, SVG', async ({ page }) => {
+test('product detail allows checking multiple formats including ZIP', async ({ page }) => {
   await page.goto('/products/vijayarts-geometric-crest-logo');
-  await page.getByRole('button', { name: /CDR/i }).click();
-  await expect(page.getByRole('button', { name: /Buy CDR/i })).toBeVisible();
+  await page.getByLabel(/CDR/i).check();
+  await page.getByLabel(/ZIP/i).check();
+  await expect(page.getByRole('button', { name: /Buy 3 Files/i })).toBeVisible();
 });

@@ -25,6 +25,7 @@ export const SAMPLE_PRODUCTS: ProductWithFormats[] = [
       { id: 'f4', format: 'CDR', price_inr: 499, file_name: 'vijayarts-crest.cdr' },
       { id: 'f5', format: 'AI', price_inr: 499, file_name: 'vijayarts-crest.ai' },
       { id: 'f6', format: 'EPS', price_inr: 449, file_name: 'vijayarts-crest.eps' },
+      { id: 'f6b', format: 'ZIP', price_inr: 799, file_name: 'vijayarts-crest-all.zip' },
     ],
   },
   {
@@ -44,6 +45,7 @@ export const SAMPLE_PRODUCTS: ProductWithFormats[] = [
       { id: 'f8', format: 'CDR', price_inr: 599, file_name: 'grand-opening-flex.cdr' },
       { id: 'f9', format: 'AI', price_inr: 599, file_name: 'grand-opening-flex.ai' },
       { id: 'f10', format: 'EPS', price_inr: 549, file_name: 'grand-opening-flex.eps' },
+      { id: 'f10b', format: 'ZIP', price_inr: 899, file_name: 'grand-opening-flex-all.zip' },
     ],
   },
   {

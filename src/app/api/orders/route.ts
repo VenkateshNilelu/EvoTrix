@@ -38,12 +38,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const uniqueFormats = Array.from(new Set(parsed.data.formats));
   let baseAmount = 0;
 
   if (parsed.data.customRequestId) {
     const { data: customReq } = await serviceClient
       .from('custom_requests')
-      .select('id, user_id, status, quoted_amount, product_id, requested_format')
+      .select('id, user_id, status, quoted_amount')
       .eq('id', parsed.data.customRequestId)
       .single();
 
@@ -60,20 +61,19 @@ export async function POST(request: NextRequest) {
     }
     baseAmount = Number(customReq.quoted_amount);
   } else {
-    const { data: formatRow } = await serviceClient
+    const { data: formatRows } = await serviceClient
       .from('product_formats')
-      .select('price_inr')
+      .select('format, price_inr')
       .eq('product_id', parsed.data.productId)
-      .eq('format', parsed.data.format)
-      .single();
+      .in('format', uniqueFormats);
 
-    if (!formatRow) {
+    if (!formatRows || formatRows.length !== uniqueFormats.length) {
       return NextResponse.json(
-        { error: 'Selected format is not available for this product.' },
+        { error: 'One or more selected formats are unavailable for this product.' },
         { status: 404 },
       );
     }
-    baseAmount = Number(formatRow.price_inr);
+    baseAmount = formatRows.reduce((sum, row) => sum + Number(row.price_inr), 0);
   }
 
   let appliedCode: string | null = null;
@@ -96,7 +96,6 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Allocate unique micro-paise slot among active pending orders
   const { data: pendingRows } = await serviceClient
     .from('orders')
     .select('payable_amount')
@@ -112,13 +111,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const primaryFormat = uniqueFormats.length === 1 ? uniqueFormats[0] : 'MULTI';
+
   const { data: created, error } = await serviceClient
     .from('orders')
     .insert({
       user_id: user.id,
       customer_email: user.email,
       product_id: parsed.data.productId,
-      format: parsed.data.format,
+      format: primaryFormat,
+      formats: uniqueFormats,
       custom_request_id: parsed.data.customRequestId ?? null,
       offer_code: appliedCode,
       base_amount: baseAmount,

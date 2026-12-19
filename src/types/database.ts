@@ -1,4 +1,4 @@
-export type DesignFormat = 'PNG' | 'JPG' | 'CDR' | 'AI' | 'EPS' | 'SVG' | 'BUNDLE';
+export type DesignFormat = 'PNG' | 'JPG' | 'CDR' | 'AI' | 'EPS' | 'SVG' | 'ZIP' | 'BUNDLE';
 export type ProductCategory =
   | 'Logos'
   | 'Flexes & Banners'
@@ -51,7 +51,8 @@ export interface OrderRow {
   user_id: string;
   customer_email: string;
   product_id: string;
-  format: DesignFormat;
+  format: DesignFormat | 'MULTI';
+  formats?: DesignFormat[];
   custom_request_id: string | null;
   offer_code: string | null;
   base_amount: number;

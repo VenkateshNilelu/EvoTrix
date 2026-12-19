@@ -41,7 +41,7 @@ export default async function OrdersPage() {
   const [{ data: orders }, { data: requests }] = await Promise.all([
     supabase
       .from('orders')
-      .select('id, product_id, format, payable_amount, status, custom_request_id, created_at, products(title, slug)')
+      .select('id, product_id, format, formats, payable_amount, status, custom_request_id, created_at, products(title, slug)')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false }),
     supabase
@@ -101,13 +101,21 @@ export default async function OrdersPage() {
                   </div>
 
                   {order.status === 'paid' ? (
-                    <a
-                      href={`/api/orders/${order.id}/download`}
-                      className={buttonLinkClass('primary')}
-                    >
-                      <Download className="h-4 w-4" aria-hidden="true" />
-                      Download {order.format}
-                    </a>
+                    <div className="flex flex-wrap gap-2">
+                      {(Array.isArray(order.formats) && order.formats.length > 0
+                        ? order.formats
+                        : [order.format]
+                      ).map((fmt: string) => (
+                        <a
+                          key={fmt}
+                          href={`/api/orders/${order.id}/download?format=${encodeURIComponent(fmt)}`}
+                          className={buttonLinkClass('primary')}
+                        >
+                          <Download className="h-4 w-4" aria-hidden="true" />
+                          Download {fmt}
+                        </a>
+                      ))}
+                    </div>
                   ) : (
                     <Link
                       href={`/checkout/${order.id}`}
