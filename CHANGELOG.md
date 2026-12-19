@@ -3,6 +3,10 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 9–10 — GitHub Push & Handover
+- Pushed `main` and `develop` branches to `https://github.com/VenkateshNilelu/EvoTrix`.
+- Documented final handover, Supabase setup, and Vercel GitHub App linking instructions.
+
 ### Phase 8 — Quality Assurance
 - Added Playwright E2E suite (`tests/e2e/evotrix.spec.ts`) covering all 16 public routes, 5 responsive viewports (`320px`–`1440px`), `/admin` auth redirect, `/api/health`, `/manifest.webmanifest`, and enquiry form validation.
 - Verified `tsc --noEmit`, `next lint`, 7 Vitest unit tests, 5 Playwright E2E tests, `next build`, and `npm audit --omit=dev`.

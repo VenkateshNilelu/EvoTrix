@@ -37,4 +37,7 @@
 - [x] Typecheck, lint, Vitest unit tests, Playwright E2E/responsive/a11y/security checks, production build, and dependency audit
 
 ## Phase 9–10 — Vercel Deployment & Handover
-- [ ] Preview deployment, env vars, owner-approved production promotion, handover report
+- [x] Push `main` and `develop` branches to GitHub (`https://github.com/VenkateshNilelu/EvoTrix`)
+- [ ] Link `VenkateshNilelu/EvoTrix` in Vercel Dashboard (blocked by `repo_no_access` on Vercel GitHub App) & deploy preview
+- [ ] Configure Supabase env vars in `.env.local` and Vercel, apply `supabase/migrations/202612190001_initial_schema.sql`
+- [ ] Owner approval for production promotion & `evotrix.co` DNS
