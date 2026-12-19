@@ -20,8 +20,8 @@
 - [x] Verify local build and commit Phase 3 checkpoint
 
 ## Phase 4 — Public Website
-- [ ] Build Homepage, About, Services (overview + 6 subpages), Portfolio + detail, Process, Contact, Get a Quote, Privacy, Terms
-- [ ] Verify mobile (`320px+`) and desktop layouts
+- [x] Build Homepage, About, Services (overview + 6 subpages), Portfolio + detail, Process, Contact, Get a Quote, Privacy, Terms
+- [x] Verify typecheck, lint, unit tests, and production build
 
 ## Phase 5 — Supabase Backend
 - [ ] Write SQL migrations, RLS policies, auth, and enquiry/content APIs

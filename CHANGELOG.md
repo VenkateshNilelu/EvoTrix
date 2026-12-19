@@ -3,6 +3,11 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 4 — Public Website
+- Built all 16 public routes (`/`, `/about`, `/services`, 6 `/services/[slug]` pages, `/portfolio`, `/portfolio/[slug]`, `/process`, `/contact`, `/get-a-quote`, `/privacy-policy`, `/terms-and-conditions`).
+- Added shared Zod-validated `EnquiryForm`, `/api/enquiries` with honeypot + rate limiting, responsive header drawer, and footer.
+- Added unit tests for `enquirySchema`.
+
 ### Phase 3 — Application Foundation
 - Configured Next.js 15 App Router, TypeScript strict, Tailwind CSS v4, ESLint, Prettier, Vitest, Playwright, and security headers.
 - Added `/api/health`, global error/404 boundaries, structured logger, CI workflow, and unit test baseline.
