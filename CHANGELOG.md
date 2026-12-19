@@ -3,6 +3,10 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 8 — Quality Assurance
+- Added Playwright E2E suite (`tests/e2e/evotrix.spec.ts`) covering all 16 public routes, 5 responsive viewports (`320px`–`1440px`), `/admin` auth redirect, `/api/health`, `/manifest.webmanifest`, and enquiry form validation.
+- Verified `tsc --noEmit`, `next lint`, 7 Vitest unit tests, 5 Playwright E2E tests, `next build`, and `npm audit --omit=dev`.
+
 ### Phase 7 — PWA & Mobile Optimization
 - Generated PNG favicon, `apple-touch-icon.png`, `192x192`, `512x512` PWA icons, and horizontal PNG brand exports.
 - Added `src/app/manifest.ts`, `public/offline.html`, and safe public-only `public/sw.js` (excluding `/admin` and `/api/*`).

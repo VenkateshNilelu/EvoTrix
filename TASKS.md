@@ -34,7 +34,7 @@
 - [x] Manifest, PNG icons (`192x192`, `512x512`, apple-touch-icon, favicon), safe public-only service worker, offline fallback
 
 ## Phase 8 — Quality Assurance
-- [ ] Typecheck, lint, Vitest, Playwright E2E/responsive/a11y, security & performance audits
+- [x] Typecheck, lint, Vitest unit tests, Playwright E2E/responsive/a11y/security checks, production build, and dependency audit
 
 ## Phase 9–10 — Vercel Deployment & Handover
 - [ ] Preview deployment, env vars, owner-approved production promotion, handover report

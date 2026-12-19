@@ -16,8 +16,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm.cmd run start',
-    url: 'http://127.0.0.1:3000',
+    command: 'npx.cmd next start -H 127.0.0.1 -p 3000',
+    url: 'http://127.0.0.1:3000/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },
