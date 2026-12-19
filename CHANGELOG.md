@@ -3,6 +3,10 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 3 — Application Foundation
+- Configured Next.js 15 App Router, TypeScript strict, Tailwind CSS v4, ESLint, Prettier, Vitest, Playwright, and security headers.
+- Added `/api/health`, global error/404 boundaries, structured logger, CI workflow, and unit test baseline.
+
 ### Phase 2 — Brand Identity & Design
 - Created 3 geometric E+V SVG logo concepts (`brand/concepts/`), selected Isometric Prism (Concept B).
 - Exported SVG variants (`evotrix-icon.svg`, `evotrix-horizontal-dark.svg`, `evotrix-horizontal-light.svg`, `evotrix-mono.svg`).

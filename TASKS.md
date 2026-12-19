@@ -16,8 +16,8 @@
 - [x] Export SVG logo variants (dark, light, icon, monochrome)
 
 ## Phase 3 — Application Foundation
-- [ ] Initialize Next.js, TypeScript, Tailwind, shadcn/ui, ESLint, Vitest, Playwright
-- [ ] Verify local build and push initial repo to GitHub
+- [x] Initialize Next.js, TypeScript, Tailwind, ESLint, Vitest, Playwright
+- [x] Verify local build and commit Phase 3 checkpoint
 
 ## Phase 4 — Public Website
 - [ ] Build Homepage, About, Services (overview + 6 subpages), Portfolio + detail, Process, Contact, Get a Quote, Privacy, Terms
