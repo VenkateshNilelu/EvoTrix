@@ -245,7 +245,7 @@ export function AdminDashboardClient({
                           <option key={fmt} value={fmt}>{fmt}</option>
                         ))}
                       </select>
-                      <input name="priceInr" type="number" min={1} placeholder="Price ₹" required className="w-28 min-h-11 rounded-lg border border-[#E2E6F0] px-3 text-sm" />
+                      <input name="priceInr" type="number" min={0.1} step="0.1" placeholder="Price ₹" required className="w-28 min-h-11 rounded-lg border border-[#E2E6F0] px-3 text-sm" />
                       <input name="designFile" type="file" required className="flex-1 min-h-11 rounded-lg border border-[#E2E6F0] px-3 py-2 text-sm" />
                       <Button type="submit" variant="secondary" disabled={busy}>
                         Upload Format File

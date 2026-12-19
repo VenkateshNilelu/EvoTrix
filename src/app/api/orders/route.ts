@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
     if (offer && (!offer.expires_at || new Date(offer.expires_at) > new Date())) {
       appliedCode = offer.code;
       baseAmount = Math.max(
-        1,
+        0.5,
         Math.round(baseAmount * (1 - offer.discount_percent / 100) * 100) / 100,
       );
     } else {

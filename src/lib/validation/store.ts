@@ -55,6 +55,6 @@ export const adminOfferSchema = z.object({
 
 export const adminQuoteCustomRequestSchema = z.object({
   requestId: z.string().uuid(),
-  quotedAmount: z.coerce.number().min(10).max(500000),
+  quotedAmount: z.coerce.number().min(0.1).max(500000),
   action: z.enum(['accept', 'reject']),
 });

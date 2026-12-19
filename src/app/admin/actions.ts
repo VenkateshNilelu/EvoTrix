@@ -55,7 +55,7 @@ export async function createProductAction(input: unknown) {
 const addFormatSchema = z.object({
   productId: z.string().uuid(),
   format: z.enum(DESIGN_FORMATS),
-  priceInr: z.coerce.number().min(1).max(500000),
+  priceInr: z.coerce.number().min(0.1).max(500000),
   storagePath: z.string().min(1),
   fileName: z.string().min(1),
 });
