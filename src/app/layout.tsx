@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { SwRegister } from '@/components/pwa/sw-register';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
   },
   description:
     'Digital solutions, design, and software development agency building scalable websites, custom web apps, e-commerce, and workflow automation.',
+  icons: {
+    apple: '/icons/apple-touch-icon.png',
+  },
   openGraph: {
     type: 'website',
     siteName: 'EVOTRIX',
@@ -29,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen antialiased bg-white text-[#101426] flex flex-col">
         {children}
+        <SwRegister />
       </body>
     </html>
   );

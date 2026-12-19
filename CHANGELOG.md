@@ -3,6 +3,10 @@
 All notable changes to EVOTRIX are documented in this file.
 
 ## [Unreleased]
+### Phase 7 — PWA & Mobile Optimization
+- Generated PNG favicon, `apple-touch-icon.png`, `192x192`, `512x512` PWA icons, and horizontal PNG brand exports.
+- Added `src/app/manifest.ts`, `public/offline.html`, and safe public-only `public/sw.js` (excluding `/admin` and `/api/*`).
+
 ### Phase 6 — Admin Dashboard
 - Built `/admin/login` and server-guarded `/admin` dashboard with Server Actions for Enquiries, Portfolio, Services, FAQs, Testimonials, and Site Settings.
 

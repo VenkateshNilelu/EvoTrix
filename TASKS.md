@@ -31,7 +31,7 @@
 - [x] Build protected `/admin/login` and `/admin` CRUD for enquiries, portfolio, services, FAQs, testimonials, settings
 
 ## Phase 7 — PWA & Mobile Optimization
-- [ ] Manifest, icons, safe public-only service worker, offline fallback, mobile polish
+- [x] Manifest, PNG icons (`192x192`, `512x512`, apple-touch-icon, favicon), safe public-only service worker, offline fallback
 
 ## Phase 8 — Quality Assurance
 - [ ] Typecheck, lint, Vitest, Playwright E2E/responsive/a11y, security & performance audits
