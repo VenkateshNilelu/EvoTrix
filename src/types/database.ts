@@ -1,105 +1,81 @@
-export type EnquiryStatus = 'new' | 'in_review' | 'replied' | 'archived';
+export type DesignFormat = 'PNG' | 'JPG' | 'CDR' | 'AI' | 'EPS' | 'SVG' | 'BUNDLE';
+export type ProductCategory =
+  | 'Logos'
+  | 'Flexes & Banners'
+  | '3D Designs'
+  | 'Social Media'
+  | 'Print & Packaging';
+export type OrderStatus = 'pending' | 'paid' | 'expired' | 'failed';
+export type CustomRequestStatus =
+  | 'pending_review'
+  | 'payment_requested'
+  | 'paid'
+  | 'completed'
+  | 'rejected';
 
-export interface Database {
-  public: {
-    Tables: {
-      profiles: {
-        Row: {
-          id: string;
-          full_name: string | null;
-          avatar_url: string | null;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      user_roles: {
-        Row: {
-          user_id: string;
-          role: 'admin' | 'editor';
-          created_at: string;
-        };
-      };
-      services: {
-        Row: {
-          id: string;
-          slug: string;
-          title: string;
-          summary: string;
-          problems_solved: string[];
-          capabilities: string[];
-          approach: string[];
-          sort_order: number;
-          published: boolean;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      portfolio_projects: {
-        Row: {
-          id: string;
-          slug: string;
-          title: string;
-          category: string;
-          summary: string;
-          challenge: string;
-          solution: string;
-          stack: string[];
-          is_sample: boolean;
-          sample_note: string | null;
-          published: boolean;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      enquiries: {
-        Row: {
-          id: string;
-          full_name: string;
-          email: string;
-          phone: string | null;
-          company: string;
-          project_type: string;
-          budget_range: string;
-          description: string;
-          preferred_contact: 'Email' | 'Phone' | 'WhatsApp';
-          reference_url: string | null;
-          status: EnquiryStatus;
-          admin_notes: string | null;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      testimonials: {
-        Row: {
-          id: string;
-          author_name: string;
-          author_role: string;
-          quote: string;
-          is_sample: boolean;
-          published: boolean;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      faqs: {
-        Row: {
-          id: string;
-          question: string;
-          answer: string;
-          sort_order: number;
-          published: boolean;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      site_settings: {
-        Row: {
-          key: string;
-          value: string;
-          is_public: boolean;
-          updated_at: string;
-        };
-      };
-    };
-  };
+export interface ProductRow {
+  id: string;
+  slug: string;
+  title: string;
+  category: ProductCategory;
+  description: string;
+  preview_urls: string[];
+  is_sample: boolean;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProductFormatRow {
+  id: string;
+  product_id: string;
+  format: DesignFormat;
+  price_inr: number;
+  storage_path: string;
+  file_name: string;
+  created_at: string;
+}
+
+export interface OfferRow {
+  id: string;
+  code: string;
+  title: string;
+  discount_percent: number;
+  active: boolean;
+  expires_at: string | null;
+  created_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  user_id: string;
+  customer_email: string;
+  product_id: string;
+  format: DesignFormat;
+  custom_request_id: string | null;
+  offer_code: string | null;
+  base_amount: number;
+  payable_amount: number;
+  status: OrderStatus;
+  utr: string | null;
+  paid_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomRequestRow {
+  id: string;
+  user_id: string;
+  customer_email: string;
+  product_id: string;
+  requested_format: DesignFormat;
+  brand_name: string;
+  notes: string;
+  reference_url: string | null;
+  status: CustomRequestStatus;
+  quoted_amount: number | null;
+  deliverable_path: string | null;
+  deliverable_name: string | null;
+  created_at: string;
+  updated_at: string;
 }

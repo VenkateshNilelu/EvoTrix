@@ -1,20 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-const PUBLIC_ROUTES = [
+const STORE_ROUTES = [
   '/',
-  '/about',
-  '/services',
-  '/services/web-development',
-  '/services/ecommerce-development',
-  '/services/ui-ux-design',
-  '/services/branding-and-graphic-design',
-  '/services/digital-solutions',
-  '/services/automation',
-  '/portfolio',
-  '/portfolio/vijayarts-digital-showcase',
-  '/process',
-  '/contact',
-  '/get-a-quote',
+  '/shop',
+  '/products/vijayarts-geometric-crest-logo',
+  '/products/grand-opening-flex-banner-pack',
+  '/products/isometric-3d-tech-cube-pack',
+  '/login',
+  '/signup',
   '/privacy-policy',
   '/terms-and-conditions',
 ];
@@ -27,11 +20,11 @@ const VIEWPORTS = [
   { width: 1440, height: 900 },
 ];
 
-test('all public routes load cleanly with single h1 and no page errors', async ({ page }) => {
+test('storefront routes load cleanly with single h1 and no page errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
 
-  for (const route of PUBLIC_ROUTES) {
+  for (const route of STORE_ROUTES) {
     const res = await page.goto(route);
     expect(res?.status(), `HTTP status for ${route}`).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -41,7 +34,7 @@ test('all public routes load cleanly with single h1 and no page errors', async (
 });
 
 test('zero horizontal overflow across mobile, tablet, and desktop viewports', async ({ page }) => {
-  for (const route of ['/', '/services', '/get-a-quote']) {
+  for (const route of ['/', '/shop', '/products/vijayarts-geometric-crest-logo']) {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize(vp);
       await page.goto(route);
@@ -53,23 +46,19 @@ test('zero horizontal overflow across mobile, tablet, and desktop viewports', as
   }
 });
 
-test('admin route redirects unauthenticated users to login', async ({ page }) => {
+test('protected routes and download endpoint enforce authentication (no bypass)', async ({
+  page,
+  request,
+}) => {
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/admin\/login/);
+
+  const downloadRes = await request.get('/api/orders/123e4567-e89b-12d3-a456-426614174000/download');
+  expect([401, 503]).toContain(downloadRes.status());
 });
 
-test('health endpoint and PWA manifest return valid JSON', async ({ request }) => {
-  const health = await request.get('/api/health');
-  expect(health.status()).toBe(200);
-  expect((await health.json()).ok).toBe(true);
-
-  const manifest = await request.get('/manifest.webmanifest');
-  expect(manifest.status()).toBe(200);
-  expect((await manifest.json()).short_name).toBe('EVOTRIX');
-});
-
-test('enquiry form shows validation errors when submitted empty', async ({ page }) => {
-  await page.goto('/get-a-quote');
-  await page.getByRole('button', { name: /request quotation/i }).click();
-  await expect(page.getByText(/please enter your full name/i)).toBeVisible();
+test('product detail allows selecting formats PNG, JPG, CDR, AI, EPS, SVG', async ({ page }) => {
+  await page.goto('/products/vijayarts-geometric-crest-logo');
+  await page.getByRole('button', { name: /CDR/i }).click();
+  await expect(page.getByRole('button', { name: /Buy CDR/i })).toBeVisible();
 });

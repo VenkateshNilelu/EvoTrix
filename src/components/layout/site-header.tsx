@@ -3,10 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
 import { BrandLogo } from './brand-logo';
 import { buttonLinkClass } from '@/components/ui/button';
-import { SITE_CONFIG } from '@/lib/data/site';
+
+const NAV_LINKS = [
+  { href: '/shop', label: 'All Designs' },
+  { href: '/shop?category=Logos', label: 'Logos' },
+  { href: '/shop?category=Flexes+%26+Banners', label: 'Flexes' },
+  { href: '/shop?category=3D+Designs', label: '3D Designs' },
+  { href: '/orders', label: 'My Orders' },
+];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -18,8 +25,8 @@ export function SiteHeader() {
         <BrandLogo theme="dark" />
 
         <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">
-          {SITE_CONFIG.navLinks.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
@@ -35,8 +42,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          <Link href="/get-a-quote" className={buttonLinkClass('primary')}>
-            Start a Project
+          <Link href="/login" className={buttonLinkClass('outline')}>
+            Sign In
+          </Link>
+          <Link href="/shop" className={buttonLinkClass('primary')}>
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            Browse Store
           </Link>
         </div>
 
@@ -54,7 +65,7 @@ export function SiteHeader() {
       {open && (
         <div className="border-t border-[#E2E6F0] bg-white px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {SITE_CONFIG.navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -65,11 +76,18 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="/get-a-quote"
+              href="/login"
+              onClick={() => setOpen(false)}
+              className={buttonLinkClass('outline', 'mt-2 w-full')}
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/shop"
               onClick={() => setOpen(false)}
               className={buttonLinkClass('primary', 'mt-2 w-full')}
             >
-              Start a Project
+              Browse Store
             </Link>
           </nav>
         </div>

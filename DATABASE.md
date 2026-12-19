@@ -1,18 +1,12 @@
-# EVOTRIX — Database Design (Planned for Phase 5)
+# EVOTRIX — Database Design (Digital Design Store)
 
-## Tables
-| Table | Purpose | Public Access | Admin Access |
-|---|---|---|---|
-| `profiles` | User display metadata linked to `auth.users` | None | Read/Update own |
-| `user_roles` | Role assignment (`admin`, `editor`) | None | Server/Admin read |
-| `services` | 8 core agency services & capabilities | Read published | Full CRUD |
-| `portfolio_projects` | Case studies (sample-flagged when demo) | Read published | Full CRUD |
-| `enquiries` | Contact & quote submissions | Insert only (via server) | Read/Update status |
-| `testimonials` | Client quotes (empty/sample-flagged initially) | Read published | Full CRUD |
-| `faqs` | Homepage & service FAQs | Read published | Full CRUD |
-| `site_settings` | Contact info, social links, tagline | Read public keys | Update |
+## Tables (`supabase/migrations/202612190002_design_store.sql`)
+- `products`: Digital design products (`slug`, `title`, `category`, `description`, `preview_urls`, `published`).
+- `product_formats`: Per-format pricing & private storage path (`product_id`, `format` in `PNG|JPG|CDR|AI|EPS|SVG|BUNDLE`, `price_inr`, `storage_path`).
+- `offers`: Storewide/product discounts & coupon codes (`code`, `title`, `discount_percent`, `active`, `expires_at`).
+- `orders`: Customer purchases (`user_id`, `product_id`, `format`, `custom_request_id`, `base_amount`, `payable_amount`, `status`, `utr`, `paid_at`). Partial unique index on `payable_amount` where `status = 'pending'` prevents UPI collisions.
+- `custom_requests`: Product customisation briefs (`user_id`, `product_id`, `notes`, `status`, `quoted_amount`, `deliverable_path`).
 
-## Conventions
-- `uuid` primary keys (`gen_random_uuid()`), `created_at` & `updated_at` (`timestamptz` with trigger).
-- Foreign keys with explicit `ON DELETE` rules; indexes on `slug`, `status`, and `created_at`.
-- All schema changes live in `supabase/migrations/` and regenerate `src/types/database.ts`.
+## Storage Buckets
+- `product-previews` (Public read, Admin write): Product showcase images.
+- `design-files` (Private — NO public access): Paid source files (`PNG`, `JPG`, `CDR`, `AI`, `EPS`, `SVG`) and customised deliverables, served only via server-verified 60s signed URLs.
